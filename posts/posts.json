@@ -888,5 +888,23 @@
       "배송비",
       "소비 비교"
     ]
+  },
+  {
+    "title": "모임 예약 인원이 줄었을 때, 장소를 바꾸면 얼마 들까요?",
+    "excerpt": "이미 낸 예약금, 그대로 갈 때의 잔금, 취소 후 받는 환불액을 나눠 봐요. 가상 대관 사례로 장소를 바꿀 때의 총비용과 환불 마감 전후를 비교해요.",
+    "category": "consume",
+    "date": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "referenceCheckedOn": "2026-12-01",
+    "thumbnail": "/images/yeminga-curious.png",
+    "url": "/posts/group-booking-change-cost.html",
+    "tags": [
+      "공동 지출",
+      "비용 분담",
+      "모임",
+      "예약금",
+      "환불액",
+      "매몰 비용"
+    ]
   }
 ]
