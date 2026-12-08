@@ -924,5 +924,23 @@
       "주의",
       "시간 기록"
     ]
+  },
+  {
+    "title": "가끔 쓰는 공구, 빌릴까요 살까요?",
+    "excerpt": "전동드라이버를 한 번 쓰는 가상 사례로 대여 보증금과 반납 이동비, 구매 결제액을 비교해요. 작업 전에 받을 수 있는지와 반납 시간을 먼저 확인하는 방법도 담았어요.",
+    "category": "consume",
+    "date": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "referenceCheckedOn": "2026-12-08",
+    "thumbnail": "/images/yeminga-proud.png",
+    "url": "/posts/tool-rental-or-purchase.html",
+    "tags": [
+      "소비 비교",
+      "공구 대여",
+      "보증금",
+      "반납 일정",
+      "구성품",
+      "배송비"
+    ]
   }
 ]
