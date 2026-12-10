@@ -942,5 +942,23 @@
       "구성품",
       "배송비"
     ]
+  },
+  {
+    "title": "단체방에 올린 부탁, 답이 없을 때는 누가 맡을까요?",
+    "excerpt": "모임 준비물 수령을 맡을 사람을 정하는 가상 대화예요. 답장과 일의 마감 시각을 따로 적고, 조건이 붙은 답이나 두 사람이 나섰을 때 어떻게 확인할지 살펴봐요.",
+    "category": "relation",
+    "date": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "referenceCheckedOn": "2026-12-10",
+    "thumbnail": "/images/yeminga-thinking.png",
+    "url": "/posts/group-chat-request-owner.html",
+    "tags": [
+      "인간관계 심리",
+      "단체방",
+      "모임",
+      "의사소통",
+      "약속",
+      "책임 분산"
+    ]
   }
 ]
