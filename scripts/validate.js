@@ -37,6 +37,9 @@ for (const [file, html] of documents) {
     let url;
     try { url = new URL(href, 'https://yeminga.com/' + relative.replace(/\\/g, '/')); } catch { errors.push(relative + ': 잘못된 링크 ' + href); continue; }
     if (url.hostname !== 'yeminga.com') continue;
+    // 공개 전 원고(drafts/)는 공개 뒤의 자기 주소(canonical·og:url)만 아직 없어도 됩니다.
+    const draftSlug = relative.match(/^drafts[\\/]([a-z0-9-]+)\.html$/);
+    if (draftSlug && url.pathname === `/posts/${draftSlug[1]}`) continue;
     linkCount++;
     const target = resolveLocal(url);
     check(!!target, relative + ': 연결 대상 없음 ' + href);

@@ -34,6 +34,17 @@ HTML/CSS/JavaScript로 만든 개인 심리학 교양 블로그입니다. 운영
 
 사이트 루트 전체가 배포되므로, 글을 비공개로 돌릴 때는 `posts/posts.json` 항목과 `posts/슬러그.html` 파일을 함께 뺍니다. 그리고 `build.js`의 `HIDDEN_POSTS`에 슬러그를 적습니다. 값에 비슷한 공개 심리 글의 슬러그를 적으면 빌드가 `_redirects`에 301 이동을 만들고, `null`이면 404로 둡니다. 빌드는 비공개 글이 목록이나 폴더에 남아 있거나 이동 대상이 공개 글이 아니면 멈춥니다. 2026-12-11에 비공개로 돌린 25편의 원문은 커밋 `3fef5c3`에서 `git show 3fef5c3:posts/슬러그.html`로 볼 수 있습니다. 다시 공개할 때는 `HIDDEN_POSTS`에서 빼고 posts.json과 본문을 되돌린 뒤 빌드합니다.
 
+## 공개 전 원고
+
+공개 전 글은 `drafts/`에 둡니다. 이 폴더는 `.gitignore`로 제외되어 있어 커밋·푸시에 포함되지 않고, 따라서 배포되지 않습니다. 이 PC에만 있으므로 지우지 않도록 주의하세요. `drafts/pending.json`에는 공개할 때 posts.json에 넣을 정보와, 새 글로 연결할 예전 비공개 주소(`replaces`)가 있습니다.
+
+공개 순서:
+
+1. `node scripts/publish-draft.js` — 공개 대기 목록을 봅니다.
+2. `node scripts/publish-draft.js 슬러그` — 원고를 `posts/`로 옮기고 오늘 날짜로 posts.json에 추가합니다. `replaces`가 있으면 `HIDDEN_POSTS`의 예전 주소가 새 글로 이동하게 바꿉니다.
+3. `node build.js`와 `node scripts/validate.js`를 실행합니다. 검증은 `drafts/` 원고도 함께 검사합니다.
+4. `about.html` 수정 기록에 한 줄 남기고 커밋·푸시합니다.
+
 ## 화면과 광고
 
 - 홈페이지는 대표 글 10편과 카드 6편, 다음 페이지부터 12편씩 이어집니다. 페이지 경계의 중복과 누락을 검증합니다.
