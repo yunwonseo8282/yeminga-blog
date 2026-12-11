@@ -95,6 +95,43 @@ const INTERNAL_LINK_REPLACEMENTS = [
   ["href=\"/terms.html\"", "href=\"/terms\""],
 ];
 
+/* --------------------------------------------------------
+   비공개로 돌린 글 (2026-12-11)
+   - 심리 주제에서 벗어난 생활 비교·메모 글을 posts.json 과
+     posts/ 에서 뺐습니다. 원문은 git 커밋 3fef5c3 에 남아 있습니다.
+   - 값이 글 주소이면 비슷한 심리 글로 301 이동, null 이면 404 로 둡니다.
+   - 다시 공개할 때는 이 목록에서 빼고 posts.json 에 다시 넣습니다.
+-------------------------------------------------------- */
+const HIDDEN_POSTS = {
+  // 비공개
+  "coupon-discount-final-price": "anchoring-effect-price-tag",
+  "unit-price-bundle-discount": "decoy-effect-middle-option",
+  "combined-versus-separate-shipping": "zero-price-effect-free-shipping",
+  "partial-return-shipping-refund": "zero-price-effect-free-shipping",
+  "annual-monthly-subscription-break-even": "loss-aversion-subscription",
+  "repair-estimate-remaining-cost": "sunk-cost-fallacy-cant-stop",
+  "fragmented-time-task-fit": "planning-fallacy-deadline",
+  "group-booking-change-cost": null,
+  "tool-rental-or-purchase": null,
+  "bag-compartments-use-check": null,
+  "product-reviews-use-conditions": null,
+  "shared-meal-bill-splitting": null,
+  "borrowed-items-return-check": null,
+  "meeting-date-common-options": null,
+  "group-photo-sharing-permission": null,
+  "conflicting-feedback-revision-plan": null,
+  "missed-promise-apology-repair-plan": null,
+  "refusal-reasons-repeated-requests": null,
+  "worry-after-action-waiting-note": null,
+  // 심리 개념으로 다시 쓸 때까지 비공개
+  "task-resume-note": "zeigarnik-effect-unfinished",
+  "instant-discount-versus-reward-points": "present-bias-discount",
+  "group-chat-request-owner": null,
+  "decision-before-after-outcome": null,
+  "read-recall-check-review": null,
+  "listening-or-advice-support-conversation": null,
+};
+
 /* HTML 특수문자 이스케이프 (속성/텍스트 안전 삽입용) */
 function escapeHtml(str) {
   return String(str)
@@ -562,30 +599,17 @@ function createConsumeGuideHtml() {
   return `<section class="start-here consume-guide" aria-labelledby="consume-guide-title">
   <div class="start-here-heading">
     <h2 id="consume-guide-title">지금 비교하려는 것은 무엇인가요?</h2>
-    <p>상품이 내 용도에 맞는지 살펴보고, 필요한 항목을 골라 비용을 비교해요.</p>
+    <p>무료 배송과 구독 글에 있는 계산기로 내 숫자를 넣어 총지출을 비교해 볼 수 있어요.</p>
     <p><a href="#consume-post-list">소비 심리 글 목록 바로 보기 ↓</a></p>
   </div>
-  <h3>내가 쓸 상황에 맞는지 살펴보기</h3>
-  <ul>
-    <li>상품 설명과 후기에서 확인한다면 <a href="/posts/product-reviews-use-conditions">같은 옵션을 비슷한 상황에서 쓴 후기 읽기</a>를 참고해요.</li>
-    <li>실물을 볼 수 있다면 <a href="/posts/bag-compartments-use-check">가방에 짐을 넣고 닫고 꺼내 보는 예시</a>처럼 평소 쓰는 장면을 확인해요.</li>
-  </ul>
   <p class="consume-guide-label"><strong>숫자를 넣어 비교하기</strong></p>
-  <div class="start-here-links">
+  <div class="start-here-links start-here-links--two">
     <a href="/posts/zero-price-effect-free-shipping#shipping-calculator">
       <span class="start-here-kind">자동 계산</span>
       <h3>무료배송을 채우려고 더 담을까요?</h3>
       <p><strong>입력:</strong> 필요한 상품값·추가 상품값·배송비·무료배송 기준</p>
       <p><strong>결과:</strong> 필요한 것만 살 때와 더 담을 때의 총액·차이를 보여줘요.</p>
       <p><strong>범위:</strong> 한 배송 묶음·모든 상품이 기준에 포함된 경우예요. 쿠폰 등은 자동 반영하지 않아요.</p>
-      <span class="start-here-action">계산기로 가기 →</span>
-    </a>
-    <a href="/posts/unit-price-bundle-discount#unit-price-calculator">
-      <span class="start-here-kind">자동 계산</span>
-      <h3>1+1·대용량, 쓸 양까지 보면 어떨까요?</h3>
-      <p><strong>입력:</strong> 두 상품의 결제액·총량·예상 사용량·같은 종류의 단위</p>
-      <p><strong>결과:</strong> 받는 양과 쓸 양 기준의 단가, 남을 것으로 본 양을 보여줘요.</p>
-      <p><strong>범위:</strong> 사용량은 직접 예상한 값이에요. 품질·배송비·할인 조건을 자동 판정하지 않아요.</p>
       <span class="start-here-action">계산기로 가기 →</span>
     </a>
     <a href="/posts/loss-aversion-subscription">
@@ -596,41 +620,6 @@ function createConsumeGuideHtml() {
       <p><strong>범위:</strong> 같은 이용을 단건 구매할 수 있어야 해요. 연간 선결제·환불·위약금은 제외해요.</p>
       <p>글 상단의 ‘내 이용 계획으로 다음 달 구독 비용 비교하기’를 누르면 계산기로 내려가요.</p>
       <span class="start-here-action">글에서 계산기로 이동하기 →</span>
-    </a>
-  </div>
-  <p class="consume-guide-label"><strong>조건을 직접 적어 비교하기</strong></p>
-  <div class="start-here-links">
-    <a href="/posts/annual-monthly-subscription-break-even#signup-note">
-      <span class="start-here-kind">직접 적는 메모</span>
-      <h3>월간·연간 구독, 첫 계약의 총액은?</h3>
-      <p><strong>준비:</strong> 같은 기능의 요금·비교 기간·결제 횟수 계획·청구 조건</p>
-      <p><strong>적을 내용:</strong> 월간 총액과 연간 청구액·전체 약정액을 나눠 직접 정리해요.</p>
-      <p><strong>범위:</strong> 첫 12개월의 가상 비용 비교예요. 실제 중단·환급·기능 차이는 따로 확인해요.</p>
-      <span class="start-here-action">메모로 가기 →</span>
-    </a>
-    <a href="/posts/coupon-discount-final-price#coupon-note">
-      <span class="start-here-kind">직접 적는 메모</span>
-      <h3>쿠폰을 쓰면 최종 결제액은 얼마일까요?</h3>
-      <p><strong>준비:</strong> 상품·수량, 쿠폰 대상·순서·한도·최소금액, 추가 구매·배송비</p>
-      <p><strong>적을 내용:</strong> 원래 주문과 쿠폰 사용 주문의 총액·차이를 직접 적어요.</p>
-      <p><strong>범위:</strong> 쿠폰 적용 가능 여부와 계산 규칙은 판매처에서 확인해요. 자동 판정기가 아니에요.</p>
-      <span class="start-here-action">메모로 가기 →</span>
-    </a>
-    <a href="/posts/instant-discount-versus-reward-points#purchase-note">
-      <span class="start-here-kind">직접 적는 메모</span>
-      <h3>할인과 포인트, 같은 기간에 얼마를 쓸까요?</h3>
-      <p><strong>준비:</strong> 필요한 구매 목록·기간, 오늘 결제액, 쓸 포인트와 사용 조건</p>
-      <p><strong>적을 내용:</strong> 같은 기간의 결제 합계·미사용 잔액·추가 구매를 나눠 적어요.</p>
-      <p><strong>범위:</strong> 적립 예정액을 오늘 할인으로 빼지 않아요. 사용 가능 여부를 자동 판정하지 않아요.</p>
-      <span class="start-here-action">메모로 가기 →</span>
-    </a>
-    <a href="/posts/combined-versus-separate-shipping#comparison-note">
-      <span class="start-here-kind">직접 적는 메모</span>
-      <h3>한곳에 모을까요, 나누어 주문할까요?</h3>
-      <p><strong>준비:</strong> 같은 제품·규격·수량, 배송 묶음별 상품값·내 주소의 배송비·기준</p>
-      <p><strong>적을 내용:</strong> 묶음별 결제액을 적고 주문안 전체 합계를 비교해요.</p>
-      <p><strong>범위:</strong> 합배송·무료배송·할인 조건은 주문서에서 확인해요. 메모가 자동 판정하지 않아요.</p>
-      <span class="start-here-action">메모로 가기 →</span>
     </a>
   </div>
   <p class="consume-guide-note">최종 가격과 적용 조건은 판매처 표시로 확인해요. 금액의 차이만으로 상품의 필요성이나 품질까지 정해지지는 않아요.</p>
@@ -897,8 +886,26 @@ function buildRedirects(posts) {
     lines.push(`/${slug}.html  /posts/${slug}  301`);
   }
 
+  /* 비공개 글 → 비슷한 심리 글 (대상이 없는 글은 규칙 없이 404) */
+  let hiddenCount = 0;
+  const hiddenLines = [];
+  for (const [slug, target] of Object.entries(HIDDEN_POSTS)) {
+    if (!target) continue;
+    hiddenLines.push(
+      `/posts/${slug}  /posts/${target}  301`,
+      `/posts/${slug}.html  /posts/${target}  301`,
+      `/${slug}.html  /posts/${target}  301`
+    );
+    hiddenCount++;
+  }
+  if (hiddenLines.length > 0) {
+    lines.push("", "# 비공개로 돌린 글 → 비슷한 심리 글", ...hiddenLines);
+  }
+
   fs.writeFileSync(REDIRECTS, lines.join("\n") + "\n", "utf8");
-  console.log(`[build] _redirects 생성 완료 (${seen.size}개 리다이렉트)`);
+  console.log(
+    `[build] _redirects 생성 완료 (${seen.size}개 리다이렉트, 비공개 글 이동 ${hiddenCount}개)`
+  );
 }
 
 /* --------------------------------------------------------
@@ -1243,6 +1250,18 @@ function buildListPages(template, posts) {
 
     const catPages = paginate(catPosts, PAGE_SIZE);
     const totalCatPages = catPages.length;
+
+    // 글 수가 줄어 생성하지 않게 된 카테고리 목록 페이지를 정리합니다.
+    const catPageDir = path.join(ROOT, "category", cat, "page");
+    if (fs.existsSync(catPageDir)) {
+      for (const filename of fs.readdirSync(catPageDir)) {
+        const match = filename.match(/^(\d+)\.html$/);
+        if (match && (Number(match[1]) > totalCatPages || Number(match[1]) === 1)) {
+          fs.unlinkSync(path.join(catPageDir, filename));
+        }
+      }
+      if (fs.readdirSync(catPageDir).length === 0) fs.rmdirSync(catPageDir);
+    }
     const label = CATEGORY_MAP[cat].label;
     const { heading, heroDesc: catHeroDesc } = CATEGORY_MAP[cat];
 
@@ -1335,6 +1354,17 @@ function build() {
     if (urls.has(post.url)) throw new Error(`중복 글 주소: ${post.url}`);
     if (!fs.existsSync(path.join(ROOT, post.url.slice(1)))) throw new Error(`본문 파일 없음: ${post.url}`);
     urls.add(post.url);
+  }
+
+  // 비공개 글이 목록이나 배포 폴더에 남지 않았는지, 이동 대상은 공개 글인지 확인
+  for (const [slug, target] of Object.entries(HIDDEN_POSTS)) {
+    if (urls.has(`/posts/${slug}.html`)) throw new Error(`비공개 글이 posts.json 에 남아 있음: ${slug}`);
+    if (fs.existsSync(path.join(ROOT, "posts", `${slug}.html`))) {
+      throw new Error(`비공개 글 파일이 배포 폴더에 남아 있음: posts/${slug}.html`);
+    }
+    if (target && !urls.has(`/posts/${target}.html`)) {
+      throw new Error(`비공개 글 이동 대상이 공개 글이 아님: ${slug} → ${target}`);
+    }
   }
 
   // 2) 최신 발행일순 정렬 (내림차순)

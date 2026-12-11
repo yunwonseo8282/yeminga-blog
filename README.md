@@ -30,6 +30,10 @@ HTML/CSS/JavaScript로 만든 개인 심리학 교양 블로그입니다. 운영
 
 `posts/posts.json`에 제목, 요약, 카테고리, 발행일, 썸네일, 주소와 태그를 추가합니다. 카테고리는 `consume`, `emotion`, `relation` 중 하나입니다. 주소 형식은 `/posts/new-article.html`입니다. 글 HTML에는 `RELATED_START`/`RELATED_END` 및 `HEAD_ADSENSE_START`/`HEAD_ADSENSE_END` 마커를 유지합니다. 빌드가 글 URL 형식, 중복과 본문 존재 여부를 검사합니다.
 
+## 비공개 글
+
+사이트 루트 전체가 배포되므로, 글을 비공개로 돌릴 때는 `posts/posts.json` 항목과 `posts/슬러그.html` 파일을 함께 뺍니다. 그리고 `build.js`의 `HIDDEN_POSTS`에 슬러그를 적습니다. 값에 비슷한 공개 심리 글의 슬러그를 적으면 빌드가 `_redirects`에 301 이동을 만들고, `null`이면 404로 둡니다. 빌드는 비공개 글이 목록이나 폴더에 남아 있거나 이동 대상이 공개 글이 아니면 멈춥니다. 2026-12-11에 비공개로 돌린 25편의 원문은 커밋 `3fef5c3`에서 `git show 3fef5c3:posts/슬러그.html`로 볼 수 있습니다. 다시 공개할 때는 `HIDDEN_POSTS`에서 빼고 posts.json과 본문을 되돌린 뒤 빌드합니다.
+
 ## 화면과 광고
 
 - 홈페이지는 대표 글 10편과 카드 6편, 다음 페이지부터 12편씩 이어집니다. 페이지 경계의 중복과 누락을 검증합니다.

@@ -1,31 +1,6 @@
 # 이 파일은 build.js가 자동으로 생성합니다. 직접 수정하지 마세요.
 # 형식: /슬러그.html  /posts/슬러그  301
 
-/group-chat-request-owner.html  /posts/group-chat-request-owner  301
-/tool-rental-or-purchase.html  /posts/tool-rental-or-purchase  301
-/task-resume-note.html  /posts/task-resume-note  301
-/group-booking-change-cost.html  /posts/group-booking-change-cost  301
-/partial-return-shipping-refund.html  /posts/partial-return-shipping-refund  301
-/product-reviews-use-conditions.html  /posts/product-reviews-use-conditions  301
-/read-recall-check-review.html  /posts/read-recall-check-review  301
-/group-photo-sharing-permission.html  /posts/group-photo-sharing-permission  301
-/bag-compartments-use-check.html  /posts/bag-compartments-use-check  301
-/repair-estimate-remaining-cost.html  /posts/repair-estimate-remaining-cost  301
-/fragmented-time-task-fit.html  /posts/fragmented-time-task-fit  301
-/borrowed-items-return-check.html  /posts/borrowed-items-return-check  301
-/decision-before-after-outcome.html  /posts/decision-before-after-outcome  301
-/meeting-date-common-options.html  /posts/meeting-date-common-options  301
-/combined-versus-separate-shipping.html  /posts/combined-versus-separate-shipping  301
-/missed-promise-apology-repair-plan.html  /posts/missed-promise-apology-repair-plan  301
-/conflicting-feedback-revision-plan.html  /posts/conflicting-feedback-revision-plan  301
-/shared-meal-bill-splitting.html  /posts/shared-meal-bill-splitting  301
-/listening-or-advice-support-conversation.html  /posts/listening-or-advice-support-conversation  301
-/instant-discount-versus-reward-points.html  /posts/instant-discount-versus-reward-points  301
-/worry-after-action-waiting-note.html  /posts/worry-after-action-waiting-note  301
-/refusal-reasons-repeated-requests.html  /posts/refusal-reasons-repeated-requests  301
-/annual-monthly-subscription-break-even.html  /posts/annual-monthly-subscription-break-even  301
-/coupon-discount-final-price.html  /posts/coupon-discount-final-price  301
-/unit-price-bundle-discount.html  /posts/unit-price-bundle-discount  301
 /availability-heuristic-news-anxiety.html  /posts/availability-heuristic-news-anxiety  301
 /cognitive-reappraisal-emotion.html  /posts/cognitive-reappraisal-emotion  301
 /priming-effect-wine-music.html  /posts/priming-effect-wine-music  301
@@ -59,3 +34,32 @@
 /friend-instagram-social-comparison.html  /posts/friend-instagram-social-comparison  301
 /present-bias-discount.html  /posts/present-bias-discount  301
 /dunning-kruger-effect-beginner.html  /posts/dunning-kruger-effect-beginner  301
+
+# 비공개로 돌린 글 → 비슷한 심리 글
+/posts/coupon-discount-final-price  /posts/anchoring-effect-price-tag  301
+/posts/coupon-discount-final-price.html  /posts/anchoring-effect-price-tag  301
+/coupon-discount-final-price.html  /posts/anchoring-effect-price-tag  301
+/posts/unit-price-bundle-discount  /posts/decoy-effect-middle-option  301
+/posts/unit-price-bundle-discount.html  /posts/decoy-effect-middle-option  301
+/unit-price-bundle-discount.html  /posts/decoy-effect-middle-option  301
+/posts/combined-versus-separate-shipping  /posts/zero-price-effect-free-shipping  301
+/posts/combined-versus-separate-shipping.html  /posts/zero-price-effect-free-shipping  301
+/combined-versus-separate-shipping.html  /posts/zero-price-effect-free-shipping  301
+/posts/partial-return-shipping-refund  /posts/zero-price-effect-free-shipping  301
+/posts/partial-return-shipping-refund.html  /posts/zero-price-effect-free-shipping  301
+/partial-return-shipping-refund.html  /posts/zero-price-effect-free-shipping  301
+/posts/annual-monthly-subscription-break-even  /posts/loss-aversion-subscription  301
+/posts/annual-monthly-subscription-break-even.html  /posts/loss-aversion-subscription  301
+/annual-monthly-subscription-break-even.html  /posts/loss-aversion-subscription  301
+/posts/repair-estimate-remaining-cost  /posts/sunk-cost-fallacy-cant-stop  301
+/posts/repair-estimate-remaining-cost.html  /posts/sunk-cost-fallacy-cant-stop  301
+/repair-estimate-remaining-cost.html  /posts/sunk-cost-fallacy-cant-stop  301
+/posts/fragmented-time-task-fit  /posts/planning-fallacy-deadline  301
+/posts/fragmented-time-task-fit.html  /posts/planning-fallacy-deadline  301
+/fragmented-time-task-fit.html  /posts/planning-fallacy-deadline  301
+/posts/task-resume-note  /posts/zeigarnik-effect-unfinished  301
+/posts/task-resume-note.html  /posts/zeigarnik-effect-unfinished  301
+/task-resume-note.html  /posts/zeigarnik-effect-unfinished  301
+/posts/instant-discount-versus-reward-points  /posts/present-bias-discount  301
+/posts/instant-discount-versus-reward-points.html  /posts/present-bias-discount  301
+/instant-discount-versus-reward-points.html  /posts/present-bias-discount  301
