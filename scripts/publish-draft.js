@@ -53,7 +53,13 @@ if (entry.replaces) {
   build = build.replace(re, `$1"${slug}"`);
 }
 
+// 썸네일: drafts/images/ 에 있으면 함께 공개, 없으면 이미 공개된 이미지여야 합니다.
+const thumbTarget = path.join(root, entry.thumbnail.replace(/^\//, ''));
+const thumbDraft = path.join(root, 'drafts', 'images', path.basename(entry.thumbnail));
+if (!fs.existsSync(thumbTarget) && !fs.existsSync(thumbDraft)) fail('썸네일 없음: ' + entry.thumbnail);
+
 // 3) 쓰기
+if (!fs.existsSync(thumbTarget)) fs.renameSync(thumbDraft, thumbTarget);
 fs.writeFileSync(postFile, html, 'utf8');
 const { replaces, ...meta } = entry;
 posts.push({ title: meta.title, excerpt: meta.excerpt, category: meta.category, date,

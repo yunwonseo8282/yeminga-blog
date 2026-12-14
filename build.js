@@ -126,7 +126,7 @@ const HIDDEN_POSTS = {
   // 심리 개념으로 다시 쓸 때까지 비공개
   "task-resume-note": "zeigarnik-effect-unfinished",
   "instant-discount-versus-reward-points": "present-bias-discount",
-  "group-chat-request-owner": null,
+  "group-chat-request-owner": "bystander-effect-group-chat",
   "decision-before-after-outcome": null,
   "read-recall-check-review": null,
   "listening-or-advice-support-conversation": null,
