@@ -127,7 +127,7 @@ const HIDDEN_POSTS = {
   "task-resume-note": "zeigarnik-effect-unfinished",
   "instant-discount-versus-reward-points": "present-bias-discount",
   "group-chat-request-owner": "bystander-effect-group-chat",
-  "decision-before-after-outcome": null,
+  "decision-before-after-outcome": "hindsight-bias-outcome",
   "read-recall-check-review": null,
   "listening-or-advice-support-conversation": null,
 };
