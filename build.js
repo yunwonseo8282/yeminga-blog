@@ -128,7 +128,7 @@ const HIDDEN_POSTS = {
   "instant-discount-versus-reward-points": "present-bias-discount",
   "group-chat-request-owner": "bystander-effect-group-chat",
   "decision-before-after-outcome": "hindsight-bias-outcome",
-  "read-recall-check-review": null,
+  "read-recall-check-review": "testing-effect-retrieval-practice",
   "listening-or-advice-support-conversation": null,
 };
 

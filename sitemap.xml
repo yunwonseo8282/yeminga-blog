@@ -22,6 +22,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://yeminga.com/posts/testing-effect-retrieval-practice</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yeminga.com/posts/hindsight-bias-outcome</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -250,6 +256,11 @@
     <loc>https://yeminga.com/category/emotion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yeminga.com/category/emotion/page/2</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://yeminga.com/category/relation/</loc>
