@@ -124,7 +124,7 @@ const HIDDEN_POSTS = {
   "refusal-reasons-repeated-requests": null,
   "worry-after-action-waiting-note": null,
   // 심리 개념으로 다시 쓸 때까지 비공개
-  "task-resume-note": "zeigarnik-effect-unfinished",
+  "task-resume-note": "attention-residue-task-switching",
   "instant-discount-versus-reward-points": "present-bias-discount",
   "group-chat-request-owner": "bystander-effect-group-chat",
   "decision-before-after-outcome": "hindsight-bias-outcome",

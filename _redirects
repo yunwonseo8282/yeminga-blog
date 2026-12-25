@@ -1,6 +1,7 @@
 # 이 파일은 build.js가 자동으로 생성합니다. 직접 수정하지 마세요.
 # 형식: /슬러그.html  /posts/슬러그  301
 
+/attention-residue-task-switching.html  /posts/attention-residue-task-switching  301
 /testing-effect-retrieval-practice.html  /posts/testing-effect-retrieval-practice  301
 /hindsight-bias-outcome.html  /posts/hindsight-bias-outcome  301
 /bystander-effect-group-chat.html  /posts/bystander-effect-group-chat  301
@@ -60,9 +61,9 @@
 /posts/fragmented-time-task-fit  /posts/planning-fallacy-deadline  301
 /posts/fragmented-time-task-fit.html  /posts/planning-fallacy-deadline  301
 /fragmented-time-task-fit.html  /posts/planning-fallacy-deadline  301
-/posts/task-resume-note  /posts/zeigarnik-effect-unfinished  301
-/posts/task-resume-note.html  /posts/zeigarnik-effect-unfinished  301
-/task-resume-note.html  /posts/zeigarnik-effect-unfinished  301
+/posts/task-resume-note  /posts/attention-residue-task-switching  301
+/posts/task-resume-note.html  /posts/attention-residue-task-switching  301
+/task-resume-note.html  /posts/attention-residue-task-switching  301
 /posts/instant-discount-versus-reward-points  /posts/present-bias-discount  301
 /posts/instant-discount-versus-reward-points.html  /posts/present-bias-discount  301
 /instant-discount-versus-reward-points.html  /posts/present-bias-discount  301
